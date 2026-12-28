@@ -1,0 +1,34 @@
+{
+  "title": "Set-Theoretic Support Varieties for First Frobenius Kernels Across All Connected Reductive Groups and All Primes",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-28",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "<p>We determine the closed self-extension support of each indecomposable tilting module for the first Frobenius kernel of a connected reductive group. For every prime and every dominant weight, including singular weights, this support equals the Dynkin saturation D<sub>k</sub>(O) of the ordinary affine cell label in the target characteristic. The equality is set-theoretic. It makes no assertion about scheme structure.</p><p>The proof includes all bad primes and fourteen exceptional type–prime pairs at or below the Coxeter number. Qiyue Tang (hexagon:2611.00364v2) introduced several constructions for p &gt; h. The all-prime argument develops these constructions in full and uses no theorem, calculation or data from that manuscript. A self-contained Python program verifies the finite calculations.</p>",
+  "keywords": [
+    "Frobenius kernels",
+    "tilting modules",
+    "support varieties",
+    "affine Weyl groups",
+    "Humphreys conjecture",
+    "modular representation theory"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/humphreys-support-varieties-all-reductive-all-primes",
+      "scheme": "url",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}

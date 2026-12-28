@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+type: software
+title: "Set-Theoretic Support Varieties for First Frobenius Kernels Across All Connected Reductive Groups and All Primes"
+message: "Please cite Peiwei Wu and Qian Peng when using this manuscript or its verification software."
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+    email: qianpeng@student.unimelb.edu.au
+contact:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+version: "1.0.0"
+date-released: "2026-12-28"
+repository-code: "https://github.com/zxcipo753/humphreys-support-varieties-all-reductive-all-primes"
+abstract: >-
+  The manuscript identifies the closed first Frobenius kernel self-extension support
+  of indecomposable tilting modules with Dynkin saturations for every connected
+  reductive group, every prime and every dominant weight, including singular weights.
+  The accompanying Python program verifies the finite calculations in the proof.
+keywords:
+  - Frobenius kernels
+  - tilting modules
+  - support varieties
+  - affine Weyl groups
+  - Humphreys conjecture
+  - modular representation theory
