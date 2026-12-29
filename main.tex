@@ -40,7 +40,7 @@
 
 \title{\vspace{-1.4em}\LARGE Set-Theoretic Support Varieties for First Frobenius Kernels\\[3pt]
        Across All Connected Reductive Groups and All Primes}
-\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. E-mail: \texttt{qianpeng@student.unimelb.edu.au}.}}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
 \date{December 28, 2026}
 
 \begin{document}
@@ -527,7 +527,7 @@ nonalternating. Both cases are obtained by taking the natural \(\mathrm{SL}_2\)-
 tensored with the multiplicity space carrying this symmetric form, plus a trivial
 symplectic complement. In particular the torus weights and the indicated raising operator
 are correct in both cases. The exterior powers of the natural symplectic module are
-tiltings also at 2 \cite[\S~3.2.2]{HM}, and contain all fundamental tiltings among their
+tiltings also at 2 \cite[\S~3.2.3]{HM}, and contain all fundamental tiltings among their
 summands. Their restrictions are tilting by the direct-sum calculation above. This proves
 trace detection for either kind of form.
 
@@ -2058,7 +2058,7 @@ A short zero and no such pair & \(\widetilde A_1\) \\
 In the first row tensor out the Steinberg weight by top multiplicity and use projectivity.
 The positive test in \S~\ref{sec:6} gives the lower label in every other row. In the second row take
 \(z'=(1/2,1/2,1,1)\le z\) in simple pairing coordinates. Every short-root coroot has even
-coefficients at both long nodes. The repaired negative test excludes the short label and
+coefficients at both long nodes. The negative test of Section~6 excludes the short label and
 everything above it. The third row already reaches the maximum. In the last row either both
 long nodes are positive, or only the second long node can vanish and the fourth node must
 be positive. Hence the weight dominates \(1100\) or \(1001\) \emph{coordinatewise} and \eqref{eq:21}
@@ -3762,11 +3762,25 @@ the conclusion is the equality of closed sets
 This formulation makes no assertion of scheme equality or of a characteristic-independent
 classification of individual bad-characteristic orbits.
 
-\section*{Author contributions and disclosure}
+\section*{Author contributions and use of AI}
 \begingroup
 \hyphenpenalty=10000
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 \par\endgroup
+
+\section*{Formalization}
+The first stage of the Lean~4 companion \Source{Humphreys} proves the
+power-rank criterion for freeness over \(k[t]/(t^p)\), the freeness rule
+for primitive tensor products, and vanishing of the real trace for free
+graded actions of degree two. For the natural representation of
+\(\mathrm{GL}_n\) over an infinite field, with all Jordan blocks of size
+at most \(p\), it proves that the entire Dynkin saturation lies in the
+nonfree locus exactly when some block has size less than \(p\).
+It also proves the upper-tail inference in Section~19 under its stated
+bounds. The finite tables are checked separately by \Source{verify.py}.
+The identification of cohomological support, the representation theory
+and geometry of the cell and orbit comparison, and the full tilting
+support formula \eqref{eq:HC} remain arguments of this paper.
 
 \begingroup
 \small
@@ -3935,7 +3949,7 @@ J. Michel and contributors, \emph{Chevie.jl},
 
 \bibitem{PW}
 Q. Peng and P. Wu, \emph{The Humphreys support conjecture in type A at every prime},
-manuscript.
+\doi{10.5281/zenodo.25698934}.
 
 \bibitem{RW}
 S. Riche and G. Williamson, \emph{Smith--Treumann theory and the linkage principle},
@@ -3952,8 +3966,8 @@ J. Amer. Math. Soc. \textbf{10} (1997), 729--759.
 \doi{10.1090/S0894-0347-97-00239-7}.
 
 \bibitem{Tang}
-Qiyue Tang, \href{https://hexagonmath.org/pdf/2611.00364v2}{\texttt{hexagon:2611.00364v2}},
-manuscript on the Humphreys conjecture for \(p>h\).
+Q. Tang, \emph{The Humphreys support conjecture},
+\href{https://hexagonmath.org/2611.00364v2}{\texttt{hexagon:2611.00364v2}}.
 
 \bibitem{Xi1}
 N. Xi, \emph{Representations of affine Hecke algebras and based rings of

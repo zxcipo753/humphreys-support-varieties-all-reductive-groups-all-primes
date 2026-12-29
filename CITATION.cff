@@ -14,9 +14,10 @@ contact:
   - family-names: Peng
     given-names: Qian
     email: qianpeng@student.unimelb.edu.au
-version: "1.0.0"
+version: "1.0.1"
+license: CC-BY-4.0
 date-released: "2026-12-28"
-repository-code: "https://github.com/zxcipo753/humphreys-support-varieties-all-reductive-all-primes"
+repository-code: "https://github.com/zxcipo753/humphreys-support-varieties-all-reductive-groups-all-primes"
 abstract: >-
   The manuscript identifies the closed first Frobenius kernel self-extension support
   of indecomposable tilting modules with Dynkin saturations for every connected

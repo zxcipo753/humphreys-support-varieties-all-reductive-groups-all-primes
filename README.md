@@ -1,7 +1,7 @@
 # Set-Theoretic Support Varieties for First Frobenius Kernels Across All Connected Reductive Groups and All Primes
 
 **Peiwei Wu and Qian Peng**  
-December 28, 2026
+December 28, 2026 · v1.0.1
 
 [Read the paper](main.pdf) · [LaTeX source](main.tex) · [Verification program](verify.py)
 
@@ -30,6 +30,10 @@ The theorem covers **all primes**, including all bad primes. The fourteen except
 Section 7 treats $G_2$ at every prime. Sections 4, 6, 8, 11 and 20 handle the classical series. Section 9 passes to products, tori and central quotients, including nonsmooth kernels. Sections 12–14 and 16–21 also cover the other exceptional primes.
 
 [Qiyue Tang, hexagon:2611.00364v2](https://hexagonmath.org/pdf/2611.00364v2) introduced earlier constructions for $p>h$, including completed coefficient ideals, classical column choices, spherical words, and the contact and Fourier models. The paper supplies the arguments and computations needed for those constructions. The all-prime proof uses no theorem, calculation or data file from Tang. Its other mathematical inputs are cited in the text.
+
+## Lean 4 companion
+
+The first stage of the Humphreys companion proves the truncated-polynomial freeness criterion, the primitive tensor product rule and a graded trace obstruction. It proves a saturation criterion for the natural general linear representation. Its bounded tests and upper-tail argument have explicit hypotheses. The companion’s statement concordance in `SCOPE.md` records the remaining steps. The companion does not formalize the general tilting support formula, the cohomological identification or the full cell and orbit geometry.
 
 ## Reproduce the finite calculations
 
@@ -61,7 +65,7 @@ The program uses 5 for the common list valid at every $p\ge 5$. The geometric co
 
 ## Build and check the files
 
-Verify the six files named in the checksum manifest before rebuilding. To compile a separate copy of the PDF with Tectonic, run the last two commands. The bibliography is included in the source. Tectonic may download TeX packages on first use.
+Verify the five files named in the checksum manifest before rebuilding. To compile a separate copy of the PDF with Tectonic, run the last two commands. The bibliography is included in the source. Tectonic may download TeX packages on first use.
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
@@ -71,8 +75,8 @@ tectonic --outdir build main.tex
 
 ## Citation and repository
 
-[Citation metadata](CITATION.cff) covers the verification software. [Zenodo metadata](.zenodo.json) describes the preprint. The prospective repository is [https://github.com/zxcipo753/humphreys-support-varieties-all-reductive-all-primes](https://github.com/zxcipo753/humphreys-support-varieties-all-reductive-all-primes).
+[Citation metadata](CITATION.cff) covers the verification software. [Zenodo metadata](.zenodo.json) describes the preprint. The [GitHub repository](https://github.com/zxcipo753/humphreys-support-varieties-all-reductive-groups-all-primes) hosts the paper and its verification software.
 
-## Author contributions and disclosure
+## Author contributions and use of AI
 
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
