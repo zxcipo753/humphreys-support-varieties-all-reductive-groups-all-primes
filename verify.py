@@ -2,7 +2,8 @@
 """Finite checks for the support formula in main.tex. Python 3.9+ standard library only.
 
 Run python3 -IB -W error verify.py. No file or network inputs.
-Each calculation asserts the numerical statements used in the proof.
+The proof uses the finite certificates. The classical examples are regression tests.
+The length B printed below is the fixed-face bound of Section 5.
 The noncomputational theorems and geometric arguments are in main.tex.
 """
 from itertools import product, combinations
@@ -1111,7 +1112,7 @@ def prime_seven(name):
             assert sparse_rank(rows) >= m, (name, d, low, power, m)
             tests += 1
         count += 1
-    assert count == (33 if g.n == 7 else 41)
+    assert (n, count, tests) == {"E7": (912, 33, 310), "E8": (3875, 41, 556)}[name]
     print(
         name,
         "prime 7 dimension",
@@ -1819,6 +1820,11 @@ def finite_spherical():
             ]:
                 assert u[-1](word_digits(w)) == j - 1 and len(u[0][j - 1]) == len(w)
         print(name, "omit", o, "left order passed for", len(lab), "columns")
+    # Extra indices in the unrefined supports in Section 18, numbered from one.
+    extras = {
+        ("E6", "2", 34): 8, ("E7", "2", 259): 100, ("E7", "17", 1104): 538,
+        ("E8", "1", 1356): 845, ("E8", "2", 2611): 606,
+    }
     # Only compute a length-ordered prefix of each of the other quotients.
     for name, o, cut, exclude, tests in [
         ("E6", "2", 35, [(34, 8)], {34: "4562451342"}),
@@ -1867,6 +1873,8 @@ def finite_spherical():
                     j,
                     w,
                 )
+            expected = {j, extras.get((name, o, j), j)}
+            assert {i + 1 for i in raw[j - 1]} == expected, (name, o, j)
             assert env[j - 1] == {j - 1}, (name, o, j, env[j - 1])
         if (name, o) == ("E8", "2"):
             for j, w in [
@@ -3425,21 +3433,18 @@ def valid(T, p):
             ):
                 ok.add(i)
     elif T.k == "E":
-        labels = {
-            (7, 46),
-            (27, 37),
-            (21, 36),
-            (189, 22),
-            (35, 74),
-            (8, 91),
-            (560, 47),
-            (1400, 32),
+        # Read (dimension, b) only from the action tests in this Weyl group.
+        # The default is a certificate valid in every characteristic.
+        minimum_prime = {
+            ("E7", "2", 259): 3, ("E8", "1", 1356): 3,
+            ("E8", "2", 2611): 3, ("E8", "2", 2794): 5,
         }
-        if p > 2:
-            labels.update([(15, 28), (210, 52), (50, 56), (1050, 34)])
-        if p > 3:
-            labels.add((175, 36))
-        ok.update(i for i, row in enumerate(T.rows) if row in labels)
+        for name, omit, cases in CENTRAL_CASES:
+            if name != T.name:
+                continue
+            for idx, dim, degree in cases:
+                if p >= minimum_prime.get((name, omit, idx), 2):
+                    ok.add(T.rows.index((dim, degree)))
     for j in range(T.n):
         H = Sub(T, tuple(k for k in range(T.n) if k != j))
         mat = H.branch()
@@ -3508,7 +3513,16 @@ def verify(n):
     print("cutoffs", n, cutoff)
     for p in (5, 3, 2):
         allowed = [subvalid(H, p) for H in U]
-        print("certified blocks", p, [len(s) for s in allowed])
+        counts = [len(s) for s in allowed]
+        assert counts == {
+            (7, 2): [72, 22, 33, 50, 33, 72, 56, 56],
+            (7, 3): [72, 22, 33, 50, 33, 72, 57, 57],
+            (7, 5): [74, 22, 33, 50, 33, 74, 58, 58],
+            (8, 2): [94, 30, 44, 66, 49, 90, 75, 112, 95],
+            (8, 3): [94, 30, 44, 66, 49, 90, 75, 114, 99],
+            (8, 5): [97, 30, 44, 66, 49, 90, 75, 116, 101],
+        }[n, p]
+        print("certified blocks", p, counts)
         total = 0
         c = cutoff.get(p, 0)
         for i, M in enumerate(U):

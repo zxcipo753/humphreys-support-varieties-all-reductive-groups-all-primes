@@ -30,7 +30,11 @@
 \widowpenalty=10000
 \displaywidowpenalty=10000
 \renewcommand{\arraystretch}{1.13}
-\newtheorem*{mainthm}{Theorem}
+\newtheorem{mainthm}{Theorem}
+\newtheorem{result}[mainthm]{Theorem}
+\newtheorem{prop}[mainthm]{Proposition}
+\newtheorem{lem}[mainthm]{Lemma}
+\newtheorem{cor}[mainthm]{Corollary}
 \newtheorem*{generation}{Finite parabolic generation}
 \newtheorem*{bounded}{Bounded test theorem}
 \newtheorem*{criterion}{Finite parabolic character criterion}
@@ -48,17 +52,18 @@
 \vspace{-1.1em}
 
 \begin{abstract}
-We determine the closed self-extension support of every indecomposable
-tilting module for the first Frobenius kernel of a connected reductive
-group in characteristic \(p>0\). The ordinary affine two-sided cell on
-the far side of the shifted weight determines a complex nilpotent orbit
-\(O\). Its Dynkin grading gives a closed set \(D_k(O)\) in the target
-characteristic. We prove equality with this set for all primes and for
-singular as well as regular weights. A trace on the alcove supplies the
-lower inclusion. For the upper inclusion we combine rank detection with
-finite parabolic generation and a comparison of completed ideals. The
-argument includes nonsmooth central isogenies and makes no claim about
-the scheme structure of support.
+Over an algebraically closed field of any positive characteristic, the
+closed self-extension support of an indecomposable tilting module for
+the first Frobenius kernel of a connected reductive group is the Dynkin
+saturation of its ordinary affine cell orbit. At a singular weight one
+takes the alcove on the far side of the shifted weight. A differentiated
+Weyl alternant detects the union of the orbit closures contributed by
+the surviving antispherical terms, even on a wall. Rank tests and
+finite parabolic generation give the reverse inclusion. For each
+closed set we also give finitely many tensor generators for the
+tiltings supported in it. The bound on the semisimple part of their
+highest weights accounts for central quotients. The support formula
+concerns points.
 \end{abstract}
 
 \section{Statement and scope}\label{sec:1}
@@ -90,7 +95,7 @@ At a wall this perturbation chooses the far side. Let \(O_w\) be
 the complex orbit corresponding to the ordinary two-sided affine
 Kazhdan--Lusztig cell of \(w\).
 
-\begin{mainthm}
+\begin{mainthm}\label{thm:HC}
 For every such \(G\), every prime \(p\) and every dominant integral
 weight \(\lambda\), the closed self-extension support satisfies
 \[
@@ -99,7 +104,12 @@ weight \(\lambda\), the closed self-extension support satisfies
 The equality holds on points, including at singular weights.
 \end{mainthm}
 
-By height-one rank detection, \(V_{G_1}\) consists of those \(X\in\mathfrak g_k\)
+We take support over \(H^{2\bullet}(G_1,k)\), using the annihilator of
+\(\operatorname{Ext}^{\bullet}_{G_1}(T_p(\lambda),T_p(\lambda))\).
+We view its closed points on the restricted cone by taking the
+inverse image under the height-one homeomorphism
+\cite[Theorem~5.2 and Corollary~6.8]{SFB}. Thus \(V_{G_1}\) consists
+of those \(X\in\mathfrak g_k\)
 with \(X^{[p]}=0\) for which the module is nonfree over \(k[D]/(D^p)\),
 with \(D\) acting by differentiation at \(X\). Every nonzero module has
 the origin in its support.
@@ -125,12 +135,34 @@ These include all bad primes for the four types and some small good
 primes. Section~\ref{sec:7} treats \(G_2\) at every prime.
 
 \paragraph{Earlier work.}
-Qiyue Tang's work for \(p>h\) \cite{Tang} introduced several constructions
-used here, including completed coefficient ideals, classical column choices,
-spherical words, and the contact and Fourier models. We supply the arguments
-and finite calculations for these constructions in full. Our proof for all
-primes is independent of Tang's theorems, computations and data. We claim
-no priority in the overlapping large-prime range.
+For \(p>h\), Achar--Hardesty--Riche \cite[Theorem~9.3]{AHR} proved
+the predicted lower inclusion and equality for sufficiently large \(p\)
+with the root datum fixed. See also \cite[\S~3]{AR} for the distinction
+between self-extensions, relative cohomology and their scheme structures.
+Tang \cite[Theorem~1.1]{Tang} gives the self-extension formula throughout
+\(p>h\), and \cite[Corollaries~1.2--1.3]{TangScheme} treats reducedness
+in that range. Peng--Wu \cite{PW} treat type A at every prime.
+Here the new range includes small primes outside type A, where the
+restricted cone can be smaller than the nilpotent cone and a Dynkin
+piece can contain several orbits. We use Tang's ideas of completed
+coefficient ideals, classical column choices, spherical words, and
+contact and Fourier models. We retain the source choices of \cite[Table~3]{Tang} and establish
+the required bounds and finite calculations here. Neither preprint
+of Tang is used as a theorem in the proof.
+
+\paragraph{The two inclusions.}
+An ordinary constituent is a potential source of extra support. To see
+it at a singular weight we first construct a trace as a function on
+the \emph{whole} alcove. Large primes calibrate its sign and zero set.
+The function satisfies a Laplace eigenvalue equation. Reflection in the
+walls through the base point makes a boundary zero an interior minimum,
+so a nonzero test for a right-invariant column stays positive there.
+For the converse we must control how far an ordinary constituent can
+lie above the leading label. In the two largest exceptional types we
+do this without matching local systems to diagrams one by one. A
+geometric inequality compares two functions pointwise. Equality of
+their upper-tail sums then forces every required bound, including
+equality at the cutoff.
 
 \begingroup
 \small
@@ -146,12 +178,16 @@ no priority in the overlapping large-prime range.
    \]
 In fact every ordinary antispherical constituent of the modular column supplies its entire
 saturated lower bound. Every such constituent has Dynkin height strictly below \(2p\).
-\item We give an exact \emph{bounded-length equivalence} for the other inclusion. Put
-\(N=|\Phi^+|\), \(H=\langle\rho,2\rho^\vee\rangle\). For each fixed simply connected simple
-factor and prime, on the full \(P^+\), it is necessary and sufficient to verify the upper
-inclusion at lengths at most \(2H+3N\). Section~\ref{sec:5} gives a smaller generating test and
-reduces it further by comparing the fundamental-weight coefficients. No stability
-conjecture for tilting characters is needed.
+\item There are two finite reductions on the full \(P^+\) of a simply
+connected simple factor. Section~\ref{sec:5} keeps the face fixed and
+gives a first length bound \(2H+3N\), where \(N=|\Phi^+|\) and
+\(H=\langle\rho,2\rho^\vee\rangle\). Section~\ref{sec:10} reduces
+this to at most \(2H\) on each face. Using all faces together
+gives a smaller test. It suffices to check the upper inclusion for
+\(\lambda\) with \(p\rho-\lambda\) in the nonnegative real span of the
+simple roots. This implies a length bound \(H+\lfloor H/p\rfloor\).
+Section~\ref{sec:21} deduces tensor generation with the same weight
+bound on the cover and gives the correction for descent.
 \item Sections~\ref{sec:6}, 7 and 15 give direct arguments, in particular at the classical lacing
 prime and at \(F_4,2\). Sections~\ref{sec:12}--14 prove the exceptional rank tests, including
 arbitrarily large primes. Sections~\ref{sec:16}--18 certify finite sources, including the full
@@ -164,8 +200,10 @@ D blocks used in \S~\ref{sec:19}. Section~\ref{sec:21} deduces the precise bound
 
 \subsection{Inputs and conventions}
 
-The companion program \Source{verify.py} checks the finite calculations.
-The geometric and representation-theoretic arguments use the following results.
+The finite computations in Sections~\ref{sec:3}, \ref{sec:7},
+\ref{sec:12}--\ref{sec:19} form part of the proof and are implemented
+in \Source{verify.py}. The bounded examples for the general classical
+formulas are regression tests. We use the following mathematical inputs.
 
 \begin{itemize}
 \item For rank support we use Friedlander--Parshall \cite{FP} and
@@ -283,14 +321,17 @@ right ideal.
 
 \subsection{Auxiliary-prime calibration}
 
+\begin{prop}[Calibration]\label{prop:calibration}
 For \(x\in W^+\) one has
 \[
  \tag{5}\label{eq:5}
  C_x[h]\ge0 \text{ on }\overline A,\qquad
  C_x[h]\not\equiv0\quad\Longleftrightarrow\quad O_h\subseteq\overline{O_x}.
 \]
-Here \(O_h\) is the orbit with diagram \(h\). We give details, since positivity at a single
-base point would not suffice.
+Here \(O_h\) is the orbit with diagram \(h\).
+\end{prop}
+\begin{proof}
+We need the sign on the whole alcove.
 
 In arbitrarily large characteristic \(l\) the characteristic-zero homomorphism
 \(\mathrm{SL}_2\to G\) of diagram \(h\) specializes with that diagram and the same orbit
@@ -326,19 +367,45 @@ gives the assertion also for the projected tensor product. Formula \eqref{eq:2} 
 indecomposable. Reverse the roles for the reverse inclusion of supports.
 
 Now choose \(l\) large enough also for the Achar--Hardesty--Riche equality and
-\(C_x^{(l)}=C_x\). At every point \(c/l\) as above, \eqref{eq:3} and the rank-one trace calculation
+\(C_x^{(l)}=C_x\). To compare coordinates, compose the rank
+homeomorphism with the identification in \cite[Lemma~8.1]{AHR},
+retaining the Frobenius twist on the target. For these large primes
+the source is the full nilpotent cone. The resulting \(G\)-equivariant
+homeomorphism \(f\) satisfies \(f(te)=t^l f(e)\). Indeed linear
+functions on the twisted cone correspond to degree-two classes,
+and scaling the generator of \(k[D]/D^l\) acts in degree two by
+\(t^l\), the weight of the relation \(D^l\). Thus for
+\(e\in\mathfrak g(h,2)\) we have
+\(h(t)f(e)=t^{2l}f(e)\), placing the image in the twisted
+degree-two space. For \(e\) of diagram \(h\) this is in the
+corresponding orbit closure and cannot be in its boundary, since
+the equivariant homeomorphism preserves orbit dimensions.
+
+At every point \(c/l\) as above, \eqref{eq:3} and the rank-one trace calculation
 give a positive value exactly in the claimed orbit range, zero otherwise. These sets of
 points are dense as \(l\) varies. Continuity and real analyticity prove \eqref{eq:5}. Terms outside
 \(W^+\) have zero test by left sign. The extended version follows by precomposition with a
 length-zero element.
+\end{proof}
 
 \subsection{Strictness on singular faces}
 
-A nonnegative real solution of \eqref{eq:4} is superharmonic, so a zero at an interior point forces
-it to vanish identically by the strong minimum principle. If \(F\) is right
-\(W_J\)-invariant, the adjacent reflected copies of \(\overline A\) cover a neighborhood of
-\(a\). Thus a nonnegative test on \(\overline A\) for such \(F\) is either positive at
-\(a\) or identically zero. Positivity of the transition matrix now proves
+\begin{lem}[Strictness on a face]\label{lem:strict}
+If \(F[h]\ge0\) on \(\overline A\) and \(F\) is right
+\(W_J\)-invariant, then \(F[h](a)=0\) implies \(F[h]\equiv0\).
+\end{lem}
+\begin{proof}
+The copies of \(\overline A\) obtained by reflecting in \(W_J\)
+cover a neighborhood of \(a\), and right invariance and \eqref{eq:4}
+preserve the sign there. Hence \(\Delta F[h]\le0\) on a ball about
+\(a\). The strong minimum principle gives vanishing on the ball,
+and real analyticity gives vanishing everywhere.
+\end{proof}
+
+Call an ordinary index \emph{surviving} if its coefficient is positive
+and the index lies in \(W^+\). Its projection then has a distinct
+leading term. Applying the lemma to the whole modular column and using
+\eqref{eq:5} and positivity of the transition matrix gives
 \[
  \tag{6}\label{eq:6}
  C_w^{(p)}[h](a)>0
@@ -349,8 +416,16 @@ This includes \(y=w\). No modular tilting module was moved to another characteri
 
 \section{From the trace to the entire saturated lower bound}\label{sec:3}
 
-Call the maximum root value of \(h\) its height. We need two elementary consequences of a
-Dynkin grading.
+Call the maximum root value of \(h\) its height.
+
+\begin{prop}[Lower bound for a column]\label{prop:lower}
+For every surviving \(y\) in the column of \(w\), the height of
+\(h_{O_y}\) is less than \(2p\) and
+\(D_k(O_y)\subseteq V_{G_1}(T_p(\lambda))\).
+\end{prop}
+
+We prove the height assertion first. The saturation step uses the
+classical normal forms in \S~\ref{sec:4}.
 
 \paragraph{Height} If its height is at least \(2p\), some root has value \(2p\). For type A
 the largest Jordan block of size \(d\) supplies every even difference up to \(2d-2\). In
@@ -706,7 +781,7 @@ The tilde allows the extended group. The descent assertion follows by right inva
 in \S~\ref{sec:2}. The label assertion follows from membership in the ordinary based ideal before
 projection. One can keep just the indices actually occurring in \eqref{eq:9}.
 
-For a closed stable subset \(D\) of the rank cone let \(\mathcal T_D\) be the complex span
+For a closed subset \(D\) of the rank cone let \(\mathcal T_D\) be the complex span
 of characters of indecomposable tiltings supported inside \(D\). It is an ideal of the full
 invariant character ring. Indeed tensoring by any tilting preserves that support bound for
 every summand, and tilting characters form a vector-space basis by dominance triangularity.
@@ -1155,12 +1230,135 @@ tilting ideal with the required bound for each principal \(U\), proving \eqref{e
 \(L_a(C_w)\) as in \S~\ref{sec:5}. This proves \eqref{eq:HC}.
 \end{proof}
 
+\subsection{A bound in the dominance order}
+
+Write \(b\preceq_{\mathbb R}b'\) if \(b'-b\) is a nonnegative real
+combination of the simple roots. There is no root-lattice congruence in
+this notation. Put
+\[
+ \Pi=\operatorname{conv}(W_0\rho),\qquad
+ \Lambda_p=\{\lambda\in P^+:\lambda\preceq_{\mathbb R}p\rho\}.
+\]
+For dominant \(\lambda\) this is equivalent to
+\(\lambda+\rho\in(p+1)\Pi\), by the supporting inequalities of the Weyl
+polytope against the fundamental coweights and their translates.
+In particular \(\Lambda_p\) is finite.
+
+\begin{lem}[Moving the center]\label{lem:center}
+For every \(c\in E\), the monomials \(e^\gamma\) with
+\(\gamma\in P\cap(c+\Pi)\) generate \(R\) over \(Z\).
+\end{lem}
+\begin{proof}
+For an exponent outside the indicated polytope choose \(u\in W_0\)
+making \(d=u(\gamma-c)\) dominant. Some
+\(\langle d,\alpha_i^\vee\rangle>1\), since otherwise
+\(\rho-d\) is dominant and hence in the positive root cone.
+Set \(\omega=u^{-1}\omega_i\). In the product of \(e^{\gamma-\omega}\)
+with the orbit sum of \(\omega\), the term \(e^\gamma\) occurs once
+and is uniquely farthest from \(c\) in Euclidean distance. Indeed
+\(d-\omega_i\) is dominant and its stabilizer fixes \(\omega_i\),
+so the scalar product with this vector is maximized uniquely at
+\(\omega_i\) on its orbit. Also
+\(\|\gamma-\omega-c\|<\|\gamma-c\|\), since
+\((d-\omega_i,\omega_i)\ge0\). Induct on distance, using finiteness
+of lattice points in bounded balls.
+\end{proof}
+
+\begin{result}[Finite dominance test]\label{thm:window}
+For every downset \(U\), the character ideal \(\mathcal L_U\) is
+generated by \(L_a(C_x)\) for admissible \(a,x\) with \(O_x\in U\)
+and \(pxa-\rho\in\Lambda_p\). Consequently the upper inclusion on
+\(\Lambda_p\) suffices for \eqref{eq:HC} on \(P^+\).
+Every weight in this test satisfies
+\(\ell(w_\lambda)\le H+\lfloor H/p\rfloor\).
+More precisely, put
+\[
+ \delta(a)=\sum_{\alpha>0}\operatorname{dist}
+       (\langle a,\alpha^\vee\rangle,\mathbb Z).
+\]
+For the particular base point \(a\) the length bound is
+\(\lfloor H+H/p-\delta(a)\rfloor\).
+For the separate fixed-face generation in \eqref{eq:10} one can use
+\(\lfloor 2H-\delta(a)\rfloor\) in place of \(B\), with the
+centered generators below.
+\end{result}
+\begin{proof}
+In the generation argument for \eqref{eq:16}, choose a point \(q\)
+fixed by \(W_I\). Apply Lemma~\ref{lem:center} to the two exponents
+with centers \(-q\) and \(pq\), respectively. The first reduction pulls out multipliers in \(\psi_p(Z)\)
+and the second pulls out multipliers in \(Z\), so neither constrains
+the other. Thus we can use the same formula with
+\(\eta+q,\xi-pq\in\Pi\) instead of \(\eta,\xi\in\mathcal B\).
+For every \(x=t_{\delta_x}u_x\) in this parabolic we now have
+\[
+ p\bigl(\eta+x(\xi/p)\bigr)
+   =p(\eta+q)+u_x(\xi-pq)\ \in\ (p+1)\Pi .
+\]
+Here the two translations by the fixed point cancel.
+
+Write \(\xi/p=g a\) with \(g\in W\), \(a\in\overline A\).
+The new generator is \(|W_J| L_a(t_\eta C_v g)\).
+Project the argument by \(e_-\) and \(e_J\). All standard terms
+still send \(pa\), under the level-\(p\) action, into \((p+1)\Pi\):
+the right stabilizer fixes \(a\) and the left group preserves \(\Pi\).
+This property persists in triangular subtraction. Indeed for a
+Bruhat step \(r y<y\) by an affine reflection, its wall separates
+\(A\) and \(yA\). Orient the root so the wall has level \(j\ge0\)
+and the origin is on the side of \(\overline A\), choosing the
+orientation at level zero so that
+\(t=\langle ya,\alpha^\vee\rangle\ge j\).
+Then \(rya=ya-(t-j)\alpha\) lies on the segment from \(ya\) to
+\(s_\alpha ya\). Iterate along a descending Bruhat chain.
+Perform the subtraction in the full group algebra on
+\(e_-t_\eta C_v g e_J\), which still belongs to \(\mathcal H_U\). Its ordinary
+expansion has labels in \(U\) and the right descents in \(J\).
+Dropping the terms killed by the sign leaves precisely the required
+restrictions on the indices. Conversely all these characters belong
+to \(\mathcal L_U\).
+
+The same segment argument makes the test closed under surviving
+lower transitions on each face. Hence the induction in \eqref{eq:12}
+works inside \(\Lambda_p\). For a principal downset this puts the
+entire ideal in the required tilting ideal, proving sufficiency by
+the coefficient-one argument. Finally the far-side length is
+\[
+ \sum_{\alpha>0}
+ \left\lfloor\frac{\langle\lambda+\rho,\alpha^\vee\rangle}{p}\right\rfloor
+ \le \left\lfloor H+H/p-\delta(a)\right\rfloor .
+\]
+Indeed the sum of the unfloored pairings is at most \(H+H/p\).
+Their fractional parts sum to at least \(\delta(a)\), which is
+unchanged by finite Weyl transformations and weight translations.
+
+For the fixed face, return to \eqref{eq:9}. With \(q\) as above take
+\[
+ \eta+q\in\Pi,\qquad \theta+a-u^{-1}q\in\Pi
+\]
+by Lemma~\ref{lem:center}, now reducing both translations over \(Z\).
+Each term \(t_\eta x u t_\theta\), for \(x\in W_I\), sends \(a\) to
+\[
+  (\eta+q)+u_x u(\theta+a-u^{-1}q)\in 2\Pi .
+\]
+Projection and triangular subtraction preserve this condition by
+the same segment argument. For the surviving far-side indices the
+sum before taking floors is at most \(2H\), proving the last bound.
+Thus one may run the induction of \S~\ref{sec:5} with this smaller
+cutoff on each face, since a change by a length-zero element also
+preserves \(\delta\). In both estimates one may even replace
+\(\delta(a)\) by
+\(\min_{u\in W_0}\sum_{\alpha>0}
+\{\langle ua,\alpha^\vee\rangle\}\), with braces denoting fractional
+parts. Indeed the actual sum of fractional parts is one of these
+sums, and the minimum is at least \(\delta(a)\).
+\end{proof}
+
+\subsection{Minimal exclusions}
 There is also an exact geometric way to remove redundant checks. For every nonzero orbit
 representative \(X\) in the restricted cone form the finite set
 \[
  \tag{18}\label{eq:18}
  A_X=\min_{\mathrm{coord}}
- \{\lambda\in P^+:\ell(w_\lambda)\le 2H+3N,\ X\notin D_k(O_{w_\lambda})\}.
+ \{\lambda\in\Lambda_p:X\notin D_k(O_{w_\lambda})\}.
 \]
 Use one representative of \emph{every} orbit. Within a fixed membership pattern for the
 sets \(D_k(O)\), it suffices to test every minimal orbit in the specialization order
@@ -1170,7 +1368,9 @@ orbit for freeness requires a separate proof of constancy or another argument. T
 adjoint nilpotent orbit set is finite by the standard orbit classification, including the
 exceptional cases treated by Holt--Spaltenstein \cite{HS}. For each \(X\) test freeness
 exactly at the weights in \(A_X\). The reason is tensor monotonicity, now applied directly
-to the individual operator, followed by the bounded test theorem. The antichain in \eqref{eq:18} is
+to the individual operator, followed by Theorem~\ref{thm:window}. One may also use the original
+length cutoff \(2H+3N\) of \S~\ref{sec:5} in place of \(\Lambda_p\).
+The antichain in \eqref{eq:18} is
 the unique minimal list generating the required exclusions in the bounded box by
 coordinatewise monotonicity alone. One may further group together closures and discard a
 test at \(X\) if freeness at an already required specialization of \(X\) implies it. All
@@ -1209,12 +1409,13 @@ intersection of the based ideal with each parabolic algebra is a sum of its fami
 equivalently of the corresponding simple blocks, by finite semisimplicity. Now apply \S~\ref{sec:5}.
 Every finite standard parabolic is in a maximal one.
 
-Call a block \emph{available} if it belongs to \(P_{\downarrow c}\) of \S~\ref{sec:16} for its own
+Call a block \emph{available} if it is contained in \(P_{\downarrow c}\) of \S~\ref{sec:16} for its own
 finite family \(c\). By \eqref{eq:14} and \S~\ref{sec:16},
 \[
  J(H,F)\ \subseteq\ K^p_{\downarrow B(H,F)}.
 \]
-Availability is defined by this ideal membership. The rules in \S~\ref{sec:19} certify a subset of
+Here availability refers to the finite ideal \(P_{\downarrow c}\),
+before projection. The rules in \S~\ref{sec:19} certify a subset of
 the available blocks. Products over components preserve availability. If a type on a
 standard subparabolic is available, every constituent on induction with the \emph{same}
 \(a\) is available. In fact the induced block is hit by the embedded subparabolic ideal by
@@ -1272,14 +1473,22 @@ nonnegative integers.
 \subsection{Local types and simple subquotients}
 
 Let \(O_M(E)\) be the local Springer orbit of \(E\) in \(\mathfrak g_y\), with its local
-system forgotten. We claim
+system forgotten. The following implication is the geometric input to both
+the exceptional and classical comparisons.
+
+\begin{prop}[Orbit bound for a local block]\label{prop:orbit}
+One has
 \[
  n_{H,F;y,E}>0 \quad\Longrightarrow\quad G O_M(E)\subseteq\overline{B(H,F)}.
  \tag{15a}\label{eq:15a}
 \]
+\end{prop}
+\begin{proof}
 We must identify the Springer pair on the simple factor detected by the block.
 
-By Xi \cite[Theorem~1.5 and the normalization in \S~1.4]{Xi2}, every positive KL vector in
+Xi's basis theorem is over \(\mathbb Q[v,v^{-1}]\), so specialization
+at \(v=1\) needs no division by \(v-1\).
+By \cite[Theorem~1.5 and the normalization in \S~1.4]{Xi2}, every positive KL vector in
 the principal ideal for \(\overline B\) lifts in rational equivariant \(K\)-theory to the
 Steinberg correspondence supported over \(\overline B\). Specialize such a lift at Hecke
 parameter one. Only this direction of the theorem is used, so no injectivity under
@@ -1305,16 +1514,35 @@ For example, for \(y=1,x=0\) in rank one, capping
 adds a point class.
 
 Write \(V\) for that multiplicity space in the standard homology module.
-The comparison for the whole Springer pair, including its component-group
-action, gives the finite \(M\)-constituent
-\(\det_M\otimes E_{x,\mathcal L}\) from the top Springer representation
-on the generalized translation weight space \(V_y\).
+To locate the constituent, decompose the variety of Borels containing
+\(y\) and \(\exp(x)\) by the map \(\theta\) of \cite[(45)]{ABPS}.
+Its values are the points \(z\in W_0y\). On the branch \(z=y\)
+one can choose the conjugating element in \(G_y\), so intersection
+with \(G_y\) identifies that branch with the Springer fiber of \(x\)
+in \(G_y\). Indeed the stabilizer there is \(B\cap G_y\) and the
+condition on \(\exp(x)\) is precisely the Springer fiber condition.
+The other branches use conjugate Borels. On the branch over \(z\),
+a translation \(t_\nu\) acts by \(z^\nu\) times cap product with
+the ordinary Chern character of the corresponding line bundle.
+The positive-degree part lowers homological degree. Thus each branch
+is exactly the generalized translation weight space for its point.
+These identifications commute with the centralizer of the pair.
+
+On top homology use the finite Weyl action identified after (91)
+in \cite{ABPS}, together with the scalar action (45) of translations.
+The resulting action on the component-group multiplicity is (46).
+By \cite[Theorem~8.2(2), (50)--(51)]{ABPS} this is induction from
+the local Springer multiplicity, equivariantly for the translation
+lattice as well as the finite Weyl group. In this induced model only
+the identity coset of \(M\) has character \(y\). Thus its \(y\)-space
+is precisely the local multiplicity, with the determinant twist of
+\cite[Remark~4.1]{ABPS}. This gives the finite \(M\)-constituent
+\(\det_M\otimes E_{x,\mathcal L}\) in \(V_y\).
 Taking component-group multiplicities is exact in characteristic zero.
 The centralizer \(G_y\) is connected, so there is no further extension
 by components of \(G_y\). This does not require the centralizer of \(x\) in \(G_y\) to
-be connected. The regular orbit fixes the normalization
-of the Springer action in this comparison. It gives sign for \(C_s=1+s\).
-At the zero orbit the signed top type is trivial. We make no assumption
+be connected. For instance the regular orbit gives sign, on which \(C_s=1+s\)
+acts by zero. At the zero orbit the signed top type is trivial. We make no assumption
 of a trivial component action for general pairs.
 
 Let \(\mathfrak m_y\) be the maximal ideal of \(y\) in \(\mathbb C[P]\).
@@ -1347,17 +1575,21 @@ ideal by the ordinary family filtration. By linearity the entire block
 would annihilate the factor. Yet the block acts nontrivially
 on the factor when \(n_{H,F;y,E}>0\). This proves \eqref{eq:15a} for all
 Springer pairs, including nontrivial local systems.
+\end{proof}
 
 \subsection{Generators of the upper bound}
 
+\begin{prop}[Generators in the completed ring]\label{prop:local}
 For a local downset \(D\), let \(U_C\) be the first polynomial copy of the Springer type
 for the \emph{trivial} local system on \(C\). We will use
 \[
  \sum_{O_M(E)\in D} S\,S[E]=\sum_{C\in D} S\,U_C,\qquad
  \deg U_C=d_{G_y}(C),                                             \tag{15b}\label{eq:15b}
 \]
-with multiplicity one in that degree. Here is the derivation from the Springer trace
-filtration. Work first in the polynomial ring \(S_0\) on the reflection space, with
+with multiplicity one in that degree.
+\end{prop}
+\begin{proof}
+Work first in the polynomial ring \(S_0\) on the reflection space, with
 \(A=S_0\rtimes M\). The \(A\)-module \(S_0\) is the projective of the trivial type. Use the
 ordinary Springer block of Kato \cite[Theorems~3.1 and 3.5]{Kato1} and \cite[Theorem~1.8,
 Remark~1.9, Corollary~3.12 and Theorem~4.1]{Kato2}. We explain the specialization of the
@@ -1369,7 +1601,11 @@ projectives through step \(j\) in \(S_0\) is \(F_j=\sum_{i\le j}Ae_i S_0\). All 
 shifts are allowed. Taking the whole central block gives the same trace as a primitive
 idempotent, by matrix units. In the proof of Kato's Theorem~4.1, the kernels of the
 successive quotient maps (4.3) are sums of shifted standard modules \(\widetilde K\) for
-the stratum being removed. Here these kernels are exactly \(F_j/F_{j-1}\). The standards
+the stratum being removed. Indeed, in his notation \(e^j\) sums over
+the strata strictly preceding \(j\), so for the trivial type
+\(P_{\mathrm{triv}}^{(j)}=S_0/F_{j-1}\) and
+\(\ker_{\mathrm{triv}}^j=F_j/F_{j-1}\), for any such linear extension.
+The standards
 are generated by their degree-zero irreducible heads and have no earlier types. The
 reciprocity multiplicity for our projective is read from the trivial isotypic space in the
 corresponding normalized Springer homology. The only invariant in Springer cohomology is
@@ -1385,15 +1621,19 @@ each head through \(F_j\) by finite-group semisimplicity. The lift must be that 
 it generates the quotient, \(F_j=F_{j-1}+S_0 U_{C_j}\). This proves \eqref{eq:15b} by induction.
 Trivial variables and completion follow by flat extension. The same proof works factor by
 factor.
+\end{proof}
 
 \subsection{Passage back to the torus}
 
 For a global downset \(U\) put \(D_y=\{C:G C\in U\}\) in the local cone. By \eqref{eq:15a}, \S~\ref{sec:5} and
-\eqref{eq:15b}, the completion of \(I_U\) is contained in the right side of \eqref{eq:15b} for \(D_y\). For a
-lower bound let \(L_U\) be the sum of the available \(J(H,F)\) with bounds in \(U\). By
-\eqref{eq:14} we can also take a finite sum of available block ideals at the union of their bounds,
-then intersect finitely many such sums whenever the intersection of those unions lies in
-\(U\). There are only finitely many distinct choices. Thus
+\eqref{eq:15b}, the completion of \(I_U\) is contained in the right side of \eqref{eq:15b} for \(D_y\). For a lower bound, let \(L^0_V\) be the sum of the available
+\(J(H,F)\) with bounds in a downset \(V\). Define
+\[
+ L_U=\sum_{\bigcap_i V_i\subseteq U}\ \bigcap_i L^0_{V_i}
+\]
+over nonempty families of downsets. There are only finitely many
+distinct choices. The one-term family \(U\) gives \(L^0_U\subseteq L_U\).
+By \eqref{eq:14}, each intersection lies in \(K^p_{\bigcap_i V_i}\), so
 \[
  L_U\subseteq K_U^p\subseteq I_U.
 \]
@@ -2514,6 +2754,15 @@ these other summands uses one unit of the corresponding ordinary coefficient at 
 contributions are nonnegative. This would leave zero for either correction in the leading
 summand.
 
+To read these multiplicities locally, remove the boundary of the
+Schubert cell in its closure, making the cell closed in the remaining
+open set. By \cite[Proposition~2.11]{JMW} a surviving indecomposable
+parity summand stays indecomposable there. Hence no summand of larger
+support can acquire a summand on the closed cell. The ranks of the
+costalk-to-stalk maps on a normal slice count the copies on that cell,
+degree by degree, by \cite[Proposition~2.26 and Corollary~3.5]{JMW}.
+We will only need lower bounds for these ranks.
+
 \subsection{The opposite chart and the finite projection}
 
 Use exponential coordinates on the opposite cell at \(o\), graded by minus the coefficient
@@ -2581,7 +2830,7 @@ The comparison respects the map from sections supported at the point
 to the stalk by naturality of the open-complement triangle. Thus we
 identify the maps themselves on the two slices.
 
-\subsection{Replacing the input by a smooth map}
+\subsection{A proper model with smooth source}
 
 Over each \(W\) the contact double cover is finite, hence small. Its IC pushforward splits
 as the constant IC plus the IC of the sign system on the open orbit, since interchanging
@@ -2633,8 +2882,8 @@ Its dimension is 32 and support recovers \(W\) regularly on support six. For sup
 five-space dualize to alternating two-forms of rank four or two to get these strata, of
 dimensions \(25,16,0\) in the ambient space. The strict inequalities give the IC bounds on
 each transverse slice and force the map to vanish. Thus adding or dropping copies of these
-shifted constants does not change any measured rank. We are reduced to the smooth map with
-domain
+shifted constants does not change any measured rank. We are reduced to the proper
+projection to \(\bigwedge^3 V\) from the smooth variety
 \[
  Y=\{(W,U,\omega):\dim W=6,\ U\in\mathrm{Gr}(3,W^*),
    \ \omega\in\bigwedge^3 W,\ (\det U)(\omega)=0\},
@@ -2706,6 +2955,46 @@ The dimensions paired are \(13,11\) and \(12,12\). The localization formula used
 ordinary equivariant self-intersection, or Edidin--Graham \cite{EG} applied to supported
 classes. Noncompactness of the smooth ambient space causes no issue since the intersections
 have proper support. Both sums are evaluated by \Source{final\_forms}.
+
+For a short check of both numbers, the equivariant integrals on a
+point have degree zero, so we can specialize the rational functions.
+Use the same eight weights for both, namely
+\[
+ A=(-3,1,2),\qquad Q_0=(-5,-1,0,3,4),\qquad L=A\cup Q_0.
+\]
+In the second sum first cancel \(s(I)\) whenever \(|I\cap A|\le1\).
+Otherwise \(s(I)=q-a\) with \(q\in Q_0,\ a\in A\), since \(s(A)=0\)
+and \(I\ne A\). Thus all remaining denominators are nonzero.
+
+The zero-sum triples of \(L\) are \(A\) and the five triples in the
+last five rows of the middle column below. Their pairs in \(Q_0\)
+form the cycle \((-5,3,0,-1,4,-5)\). Hence every three-set in \(Q_0\)
+contains such a pair. Every six-set in the first sum contains a
+zero-sum triple too. Indeed if it omits a member of \(A\) and one
+of \(Q_0\), at most four edges are lost. If it omits two members of
+\(A\), the remaining one occurs on some edge. In either case a term
+survives only if the relevant triple is unique and is \(I\).
+The entries below are the summands with the signs as displayed in
+the formulas. For the first three one can cancel the nine factors
+from triples meeting \(I\) twice, leaving
+\[
+ \frac{\prod_{K\subset J,\ |K|=3,\ K\ne I}s(K)}{D(I,J)}
+ =s(J)\prod_{i\in I,\ r\in J\setminus I}(s(J)+i-r).
+\]
+\[
+\begin{array}{c|rcr|r}
+  &\multicolumn{3}{c|}{I}&\text{term}\\ \hline
+ L\setminus J=(1,3)    &-3&-1&4& 9/4\\
+ (-3,1)                 &-5& 2&3&-9/2\\
+ (-5,-3)                &-1& 0&1&81/4\\ \hline
+ J=(-5,-1,0)            &-1& 0&1&9/5\\
+ (-5,-1,3)              &-5& 2&3&9/5\\
+ (-5,0,4)               &-5& 1&4&-3/10\\
+ (-1,3,4)               &-3&-1&4&-9\\
+ (0,3,4)                &-3& 0&3&147/10
+\end{array}
+\]
+The two blocks sum to \(18\) and \(9\), respectively.
 
 The first pairing and its transpose give two different graded ranks at each point. The
 middle pairing gives a third. Since 18 and 9 are units in the fields in question, \eqref{eq:24}
@@ -2779,7 +3068,7 @@ transitively, as in Geck \cite[Definition~2.7 and Theorem~2.8]{Geck}. A step fro
 parabolic factors through a maximal one with equal degrees. Each family has exactly one
 \(a=b\) member, its special type. In A all families are singletons with \(a=b=n(\alpha)\).
 \item We need the \emph{set} of trivial-local-system types without an ordering by orbits.
-By Lusztig \cite[\S~1, Theorem~1.5(a)]{LusUnip} take the special types and their
+By Lusztig \cite[Theorem~1.5(a) and \S~1.9(c)]{LusUnip} take the special types and their
 minimum-degree inductions from the proper full rank one-node deletions of the extended
 diagram. A node of mark one gives the full group again. For each special input, keep the
 constituent with unchanged \(b\), whose uniqueness is also checked. The relevant diagrams
@@ -2854,6 +3143,10 @@ comparison below needs only the family degree, even when two orbits have the sam
 dimension.
 
 \subsection{Accounting for the source blocks}
+
+The nine source choices and their ten target blocks are those of
+Tang \cite[Table~3 and Proposition~7.4]{Tang}. We recompute the actions
+and certify the larger ranges of coefficient primes indicated here.
 
 \begin{center}
 \small
@@ -3012,6 +3305,11 @@ denote Specht shapes.
 
 \subsection{Pointwise equality from the upper tails}
 
+\begin{prop}[Generation above the cutoff]\label{prop:cutoff}
+In \(E_7,E_8\), if each orbit in \(U\) has Springer fiber dimension
+at least the cutoff \(c\) below, then \(L^0_U=K^p_U=I_U\).
+\end{prop}
+
 At the zero vertex \Source{hstat} also takes the minimum \(c\) of the ambient dimensions
 \(d_G\) among diagrams of height strictly less than \(2p\) for \(p=2,3\). At \(p\ge5\) take
 \(c=0\). At \emph{each} vertex \Source{verify} compares the multiplicity of each degree at
@@ -3059,7 +3357,7 @@ base. We do not apply it to an unrestricted finite parabolic index.
 Now let \(U=\downarrow O_w\) at such a base. Every orbit in \(U\) has \(d_G\ge d_G(O_w)\ge
 c\). For every \(C\in D_y\) choose its trivial-system \(E\). A listed source attains
 \(d(E)\), and \eqref{eq:25} shows that its block has bound exactly \(G C\). By \eqref{eq:15} it supplies
-\(U_C\) in the completed \(L_U\). Section~\ref{sec:11} proves
+\(U_C\) in the completed \(L^0_U\). Section~\ref{sec:11} proves
 \[
  I_U=L_U=K_U^p .
 \]
@@ -3762,6 +4060,148 @@ the conclusion is the equality of closed sets
 This formulation makes no assertion of scheme equality or of a characteristic-independent
 classification of individual bad-characteristic orbits.
 
+\subsection{Tensor generators and annihilators}
+
+Achar--Hardesty--Riche \cite[Proposition~6.7 and the proof of
+Theorem~9.3]{AHR} use finite generation of ordinary antispherical
+right cells under translations and passage to a tensor summand.
+Qualitative finiteness for a given support bound also follows from
+Dickson's lemma, since the eligible highest weights are closed under
+addition of dominant weights. Here the lower bound for all surviving
+terms gives an explicit list at every prime, simultaneously for all
+support bounds.
+Return to a simply connected simple group and its full weight lattice.
+Write \(V(M)=V_{G_1}(M)\) and let \(I(M)\) denote the annihilator of
+\(\operatorname{Ext}^{\bullet}_{G_1}(M,M)\) in \(H^{2\bullet}(G_1,k)\).
+
+\begin{cor}\label{cor:tensor}
+For each \(\lambda\in P^+\) there are \(\mu\in\Lambda_p\) and
+\(\nu\in P^+\) such that
+\[
+ T_p(\lambda)\mid T_p(\mu)\otimes T_p(\nu),\qquad
+ V(T_p(\lambda))=V(T_p(\mu)).
+\]
+Here the bar denotes a direct summand. Consequently, for any closed set
+\(D\), the tiltings with support in \(D\) are generated under finite
+sums, summands and tensoring by arbitrary tiltings by those
+\(T_p(\mu)\) with \(\mu\in\Lambda_p\) and \(V(T_p(\mu))\subseteq D\).
+For any integer \(e\ge1\), the inclusion
+\[
+ \bigl(\sqrt{I(T_p(\lambda))}\bigr)^e\subseteq I(T_p(\lambda))
+\]
+holds for all \(\lambda\) if and only if it holds on \(\Lambda_p\).
+\end{cor}
+\begin{proof}
+Take \(U_D=\{O:D_k(O)\subseteq D\}\). Theorem~\ref{thm:HC} and
+Proposition~\ref{prop:lower} show that a modular column
+whose leading label lies in \(U_D\) has all its surviving labels
+there. Thus on every face the corresponding ordinary and modular
+vectors span the same space by triangularity. This also holds with
+the restriction to \(\Lambda_p\), by the segment argument of
+Theorem~\ref{thm:window}. Applying \(L_a\) and varying the base gives
+\(\mathcal L_{U_D}=\mathcal T_D\), generated as a character ideal by
+the indicated bounded tilting characters.
+
+Set \(D=V(T_p(\lambda))\). Expand the ideal multipliers in the
+tilting basis. The coefficient of \(T_p(\lambda)\) on the left
+is one, so at least one product on the right contains this summand.
+Its support is contained in that of the bounded factor, itself
+contained in \(D\). This proves both assertions about tiltings.
+
+A cohomology class annihilates the self-extensions of \(M\) exactly
+when it kills the identity of \(M\), by Yoneda composition. Tensoring
+the resulting zero extension class with another module and passing to
+a summand preserves vanishing, by naturality. Hence
+\(I(T_p(\mu))\subseteq I(T_p(\lambda))\).
+Since the even cohomology ring is a finitely generated \(k\)-algebra
+\cite[Theorem~1.1]{FS}, the two radicals agree by equality of supports and the
+Nullstellensatz.
+This gives the assertion for each \(e\), including \(e=1\) for
+radicality. It does not assert radicality in small characteristic.
+\end{proof}
+
+The same test covers finite direct sums, since
+\(I(\bigoplus_i M_i)=\bigcap_i I(M_i)\) by the identity criterion.
+For example, use the short-root-first convention of \S~\ref{sec:7}.
+In type \(G_2\) at 2 the power inclusion for all tiltings
+is equivalent to the two tests at \((0,0),(1,0)\). At 3 it is
+equivalent to the three tests at \((0,0),(0,1),(2,0)\).
+Indeed, by \S~\ref{sec:7} every weight outside the Steinberg region
+dominates one of the indicated weights coordinatewise with the same
+support. The tensor product with the tilting of the difference
+contains the desired summand by top multiplicity one. Inside the
+Steinberg region, where both coordinates are at least \(p-1\),
+projectivity gives the positive-degree ideal, which is radical.
+The test at zero asks exactly whether the \(e\)-th power of the
+nilradical of even cohomology vanishes.
+
+\subsection{Descent of the generators}
+
+For general \(G\) use the cover \(S\times C\to G\) of \S~\ref{sec:9},
+with \(S\) semisimple simply connected and \(C\) a torus. Write
+\(P\) for the weight lattice of \(S\), \(X\subset P\oplus X^*(C)\)
+for the pulled-back character lattice of a maximal torus of \(G\),
+and \(L\) for its projection to \(P\). Since \(L\) contains the root
+lattice, \(A=P/L\) is finite. For a dominant \(\gamma=\sum n_i\omega_i\)
+form the list containing \(n_i\) copies of \(\omega_i\) for each \(i\).
+Use the finite set
+\[
+ \Gamma_A=\{\gamma\in P^+:\text{no nonempty sublist has sum in }L\}.
+\]
+It includes zero. Each such list has length at most \(|A|-1\), since
+its successive partial sums, starting at zero, are distinct in \(A\).
+
+\begin{cor}\label{cor:descent}
+Choose one dominant lift in \(X\) for each
+\[
+ \tau\in L\cap P^+,\qquad
+ \tau\preceq_{\mathbb R} p\rho+\gamma
+ \quad\text{for some }\gamma\in\Gamma_A,
+\]
+where \(\rho\) is the sum of the half-sums for the simple factors.
+Every indecomposable tilting of \(G\) is a summand of the tensor
+product of a tilting on this finite list with another tilting of
+\(G\), with exactly the support of the listed factor. Consequently
+the tensor generation and radical-power tests of
+Corollary~\ref{cor:tensor} hold for \(G\) with this list.
+\end{cor}
+\begin{proof}
+Pull a given indecomposable back to the cover and denote its
+\(S\)-highest weight by \(\lambda\). By Corollary~\ref{cor:tensor}
+on each factor, \(T_S(\lambda)\) occurs as a summand of
+\(T_S(\mu)\otimes T_S(\nu)\) with \(\mu\preceq_{\mathbb R}p\rho\)
+and \(V_S(T_S(\mu))=V_S(T_S(\lambda))\). Here \(V_S\) denotes
+support for \(S_1\), and supports multiply by \S~\ref{sec:9}.
+
+Remove nonempty sublists of sum in \(L\) from the list of \(\nu\)
+until none remains. The remainder has weight \(\gamma\in\Gamma_A\)
+and \(\nu-\gamma\in L\cap P^+\). By top multiplicity one,
+\(T_S(\nu)\) splits off \(T_S(\gamma)\otimes T_S(\nu-\gamma)\).
+Choose a summand \(T_S(\tau)\) of \(T_S(\mu)\otimes T_S(\gamma)\)
+such that \(T_S(\lambda)\) splits off
+\(T_S(\tau)\otimes T_S(\nu-\gamma)\). Such a choice exists by
+Krull--Schmidt. The two summand relations give
+\[
+ V_S(T_S(\lambda))\subseteq V_S(T_S(\tau))
+ \subseteq V_S(T_S(\mu))=V_S(T_S(\lambda)).
+\]
+Moreover \(\tau\preceq_{\mathbb R}\mu+\gamma\), and
+\(\tau+\nu-\gamma-\lambda\) is in the root lattice, so \(\tau\in L\).
+
+Write \(c_\lambda,c_\tau\) for the original and chosen torus
+characters. The second factor descends because
+\[
+ (\nu-\gamma,c_\lambda-c_\tau)=(\lambda,c_\lambda)-(\tau,c_\tau)
+          +(\tau+\nu-\gamma-\lambda,0)\in X .
+\]
+Indeed the last pair is a root-lattice element. Both factors are
+pullbacks of the tiltings of their indicated highest weights by
+\S~\ref{sec:9}, even for a nonsmooth kernel. The splitting descends by full faithfulness of pullback,
+and \S~\ref{sec:9} transports the support equality. For a torus the
+list consists of one character. Applying the identity criterion
+directly over \(G_1\) now gives the power test.
+\end{proof}
+
 \section*{Author contributions and use of AI}
 \begingroup
 \hyphenpenalty=10000
@@ -3778,6 +4218,8 @@ at most \(p\), it proves that the entire Dynkin saturation lies in the
 nonfree locus exactly when some block has size less than \(p\).
 It also proves the upper-tail inference in Section~19 under its stated
 bounds. The finite tables are checked separately by \Source{verify.py}.
+The finite dominance test and Corollaries~\ref{cor:tensor}
+and~\ref{cor:descent} are proved here on paper.
 The identification of cohomological support, the representation theory
 and geometry of the cell and orbit comparison, and the full tilting
 support formula \eqref{eq:HC} remain arguments of this paper.
@@ -3857,6 +4299,10 @@ B. Elias and L.~T. Jensen, with an appendix by J. Gibson,
 \emph{Categorical diagonalization and \(p\)-cells},
 Pure Appl. Math. Q. \textbf{21} (2025), 201--273.
 \doi{10.4310/PAMQ.241203033151}. \arxiv{2111.12190}.
+
+\bibitem{FS}
+E.~M. Friedlander and A. Suslin, \emph{Cohomology of finite group
+schemes over a field}, Invent. Math. \textbf{127} (1997), 209--270.
 
 \bibitem{FW}
 P. Fiebig and G. Williamson,
@@ -3968,6 +4414,10 @@ J. Amer. Math. Soc. \textbf{10} (1997), 729--759.
 \bibitem{Tang}
 Q. Tang, \emph{The Humphreys support conjecture},
 \href{https://hexagonmath.org/2611.00364v2}{\texttt{hexagon:2611.00364v2}}.
+
+\bibitem{TangScheme}
+Q. Tang, \emph{A proof of the scheme-theoretic Humphreys conjectures},
+\href{https://hexagonmath.org/2611.00408v2}{\texttt{hexagon:2611.00408v2}}.
 
 \bibitem{Xi1}
 N. Xi, \emph{Representations of affine Hecke algebras and based rings of
