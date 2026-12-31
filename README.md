@@ -3,9 +3,9 @@
 **Peiwei Wu and Qian Peng**  
 December 28, 2026
 
-[Revised manuscript source](main.tex) · [Verification program](verify.py) · [Published v1.0.1 PDF](main.pdf)
+[Manuscript PDF](main.pdf) · [LaTeX source](main.tex) · [Verification program](verify.py) · [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25703983)
 
-The source contains revisions since [v1.0.1](https://zenodo.org/records/25738540). The PDF here is the archived edition. The new results in Sections 10 and 21 appear in the source only. The citation and deposit metadata retain the released version identifier.
+Version `1.0.3` (preserving the original first-release date December 28, 2026) rebuilds `main.pdf` cleanly from the revised LaTeX source (incorporating the earlier `v1.0.2` additions in Sections 10 and 21 together with proof-structure refinements and expository polish while leaving all formal theorem statements and `verify.py` unchanged). The archived Stage-1 Lean 4 companion `humphreys-support-varieties-lean4-stage1-v101.tar.gz` remains pinned to the [v1.0.1](https://zenodo.org/records/25738540) manuscript.
 
 Qian Peng is the sole corresponding author. Contact [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au).
 
@@ -81,7 +81,7 @@ The program uses 5 for the common list valid at every $p\ge 5$. The geometric co
 
 ## Build and check the files
 
-The checksum manifest covers the five individual files listed in it, including the archived PDF. Verify these files before rebuilding. To compile a separate copy of the PDF with Tectonic, run the last two commands. The bibliography is included in the source. Tectonic may download TeX packages on first use.
+The checksum manifest covers the five individual files listed in it, including the current PDF. Verify these files before rebuilding. To compile a separate copy of the PDF with Tectonic, run the last two commands. The bibliography is included in the source. Tectonic may download TeX packages on first use.
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
